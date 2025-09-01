@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Результаты диссертационной работы — ВКО</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="" />
+
+  <style>
+    :root { --accent:#2563eb; --bg:#0b1020; --text:#0f172a; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+           background:#f8fafc; color:var(--text); }
+
+    /* Шапка */
+    .site-header{
+      background: radial-gradient(1000px 480px at 80% -10%, var(--accent) 0%, transparent 60%),
+                  var(--bg);
+      color:#e5edff; padding:32px 16px;
+    }
+    .container{ width:min(1100px,92vw); margin:0 auto; }
+    h1{ margin:0 0 8px; font-size:clamp(26px,3.6vw,38px); }
+    .subtitle{ margin:0; opacity:.9; }
+    .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .btn{ display:inline-flex; gap:8px; align-items:center; padding:10px 14px;
+          background:#fff; border:1px solid #e5e7eb; border-radius:12px;
+          color:#0b1220; text-decoration:none; font-weight:600; }
+
+    /* Контент */
+    main{ padding:18px 16px 40px; }
+    .card{ background:#fff; border:1px solid #e5e7eb; border-radius:14px;
+           padding:12px; box-shadow:0 6px 16px rgba(2,6,23,.06); }
+    .gallery{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    #portal-map{ height:68vh; width:100%; border-radius:16px; outline:1px solid #e2e8f0;
+                 box-shadow:0 10px 24px rgba(2,6,23,.08); }
+  </style>
+</head>
+<body>
+  <!-- Шапка -->
+  <header class="site-header">
+    <div class="container">
+      <h1>Результаты диссертационной работы</h1>
+      <p class="subtitle">Совершенствование геоинформационной базы данных для рационального управления земельными ресурсами Восточно-Казахстанской области.</p>
+      <nav class="actions">
+        <a class="btn" href="#ndvi">🗺️ Карты</a>
+        <a class="btn" href="#articles">📚 Статьи</a>
+        <a class="btn" href="#geoportal">🌐 Геопортал</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Статьи -->
+    <section id="articles" class="card">
+      <h2 style="margin:6px 0 8px;">Публикации</h2>
+      <ul style="margin:8px 0 0 18px;">
+        <li>
+          <a href="https://www.iieta.org/journals/ijdne/paper/10.18280/ijdne.190521" target="_blank" rel="noopener">
+            Evaluating land degradation in East Kazakhstan using NDVI and Landsat data
+          </a>
+          <div style="font-size:13px;color:#475569;">Оценка деградации земель в Восточном Казахстане с использованием данных NDVI и Landsat</div>
+        </li>
+        <li>
+          <a href="https://journal.kaznaru.edu.kz/index.php/research/article/view/461" target="_blank" rel="noopener">
+            Application of remote sensing data in the East Kazakhstan region
+          </a>
+          <div style="font-size:13px;color:#475569;">Применение данных дистанционного зондирования земли в Восточно-Казахстанской области</div>
+        </li>
+        <li>
+          <a href="https://journal.kaznaru.edu.kz/index.php/research/article/view/513" target="_blank" rel="noopener">
+            INCREASING THE ECOLOGICAL AND ECONOMIC EFFICIENCY OF LAND RESOURCES USE
+          </a>
+          <div style="font-size:13px;color:#475569;">ПОВЫШЕНИЕ ЭКОЛОГО-ЭКОНОМИЧЕСКОЙ ЭФФЕКТИВНОСТИ ИСПОЛЬЗОВАНИЯ ЗЕМЕЛЬНЫХ РЕСУРСОВ</div>
+        </li>
+        <li>
+          <a href="https://bulletin-geography.kaznu.kz/index.php/1-geo/article/view/1248" target="_blank" rel="noopener">
+            Analysis of the transport infrastructure of Almaty city using GIS-technologies
+          </a>
+          <div style="font-size:13px;color:#475569;">Анализ транспортной инфраструктуры города Алматы с использованием ГИС-технологий</div>
+        </li>
+        <li>
+          <a href="https://journals.vsu.ru/geo/article/view/11024" target="_blank" rel="noopener">
+            Problems and prospects for the development of transport infrastructure in Almaty
+          </a>
+          <div style="font-size:13px;color:#475569;">Проблемы и перспективы развития транспортной инфраструктуры города Алматы</div>
+        </li>
+        <li><span style="font-size:13px;color:#475569;">(Публикация — заполнитель 1)</span></li>
+        <li><span style="font-size:13px;color:#475569;">(Публикация — заполнитель 2)</span></li>
+      </ul>
+    </section>
+
+    <!-- Сертификаты -->
+    <section id="certs">
+      <h2 style="margin:12px 0 8px;">Сертификаты</h2>
+      <div class="gallery">
+        <figure class="card"><img src="certs/cert1.jpg" alt="Сертификат 1"><figcaption>Сертификат 1</figcaption></figure>
+        <figure class="card"><img src="certs/cert2.jpg" alt="Сертификат 2"><figcaption>Сертификат 2</figcaption></figure>
+        <figure class="card"><img src="certs/cert3.jpg" alt="Сертификат 3"><figcaption>Сертификат 3</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- NDVI как изображения -->
+    <section id="ndvi">
+      <h2 style="margin:12px 0 8px;">Карты NDVI (JPEG)</h2>
+      <div class="gallery">
+        <figure class="card"><img src="ndvi/ndvi1.jpg" alt="NDVI 1"><figcaption>NDVI — карта 1</figcaption></figure>
+        <figure class="card"><img src="ndvi/ndvi2.jpg" alt="NDVI 2"><figcaption>NDVI — карта 2</figcaption></figure>
+        <figure class="card"><img src="ndvi/ndvi3.jpg" alt="NDVI 3"><figcaption>NDVI — карта 3</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Геопортал -->
+    <section id="geoportal" class="card" style="margin-top:18px;">
+      <h2 style="margin:6px 0 8px;">Геопортал</h2>
+      <p>Поместите файлы <code>data/boundaries.geojson</code> и/или <code>data/Lakes.geojson</code> рядом с этой страницей — они подгрузятся автоматически.</p>
+      <div id="portal-map"></div>
+    </section>
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script>
+    // Базовые слои
+    const osm  = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; OpenStreetMap'
+    });
+    const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19, attribution: 'Tiles &copy; Esri'
+    });
+
+    // Карта
+    const portalMap  = L.map('portal-map', { layers:[osm], preferCanvas:true });
+    const baseMaps   = { 'OpenStreetMap': osm, 'Esri World Imagery': esri };
+    const overlays   = {};
+    const layersCtrl = L.control.layers(baseMaps, overlays, { collapsed:false }).addTo(portalMap);
+    L.control.scale({ metric:true, imperial:false }).addTo(portalMap);
+
+    // Стартовый экстент (схема ВКО)
+    const ekrDemo = L.geoJSON(
+      { "type":"Polygon","coordinates":[[[76.2,47.3],[78.8,47.0],[82.0,47.2],[84.5,47.9],[86.4,49.1],[86.6,50.2],[84.0,51.2],[80.4,51.0],[77.2,49.4],[76.2,47.3]]]},
+      { style:{ color:'#94a3b8', weight:1, fillOpacity:0 } }
+    ).addTo(portalMap);
+    try { portalMap.fitBounds(ekrDemo.getBounds(), { padding:[16,16] }); } catch(e) {
+      portalMap.setView([49.95,82.62], 7);
+    }
+
+    // ===== Автозагрузка ваших слоёв из папки data/ =====
+
+    // 1) Границы (если файл существует)
+    (function loadBoundaries(){
+      const url = 'data/boundaries.geojson';
+      fetch(url).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(geojson => {
+        const layer = L.geoJSON(geojson, { style:{ color:'#ef4444', weight:2, fillOpacity:0.1 } })
+                       .addTo(portalMap);
+        layersCtrl.addOverlay(layer, 'Границы (GeoJSON)');
+        try { const b = layer.getBounds(); if (b.isValid()) portalMap.fitBounds(b, { padding:[16,16] }); } catch(e) {}
+      }).catch(()=>{}); // тихо, если файла нет
+    })();
+
+    // 2) Озёра (ищем и с заглавной, и с маленькой буквы)
+    (function loadLakes(i=0){
+      const urls = ['data/Lakes.geojson','data/lakes.geojson'];
+      if (i >= urls.length) return;
+      fetch(urls[i])
+        .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+        .then(geojson => {
+          const lakes = L.geoJSON(geojson, {
+            style: { color:'#1e3a8a', weight:1, fillColor:'#60a5fa', fillOpacity:0.35 },
+            onEachFeature: (f, layer) => {
+              const n = (f && f.properties)
+                ? (f.properties.name || f.properties.NAME || f.properties.Name || f.properties.title || 'Озеро')
+                : 'Озеро';
+              layer.bindPopup('<b>'+n+'</b>');
+            }
+          }).addTo(portalMap);
+          layersCtrl.addOverlay(lakes, 'Озёра (Lakes)');
+          // если хотите, чтобы карта приближалась к озёрам:
+          try { const b = lakes.getBounds(); if (b.isValid()) portalMap.fitBounds(b, { padding:[16,16] }); } catch(e) {}
+        })
+        .catch(() => loadLakes(i+1));
+    })();
+  </script>
+</body>
+</html>
